@@ -6,7 +6,6 @@ from pycaw.pycaw import AudioUtilities
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
-# 1. Windows Core Audio Setup
 device = AudioUtilities.GetSpeakers()
 volume = device.EndpointVolume
 volRange = volume.GetVolumeRange()
@@ -26,7 +25,7 @@ while True:
         print("Error: Could not read from webcam.")
         break
 
-    img = cv2.flip(img, 1)  # Mirrors the video stream so it's intuitive to use
+    img = cv2.flip(img, 1)
     h, w, c = img.shape
 
     mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
